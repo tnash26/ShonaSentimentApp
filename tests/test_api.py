@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import json
 import logging
+from collections.abc import Iterator
 
 import pytest
 from fastapi.testclient import TestClient
 
+from api.limits import max_body_bytes
 from api.log import LOGGER_NAME, JsonFormatter
 from api.main import create_app
 from api.settings import Settings
@@ -123,3 +125,49 @@ def test_settings_from_environment() -> None:
     )
     assert settings == Settings(frozenset({"one", "two"}), 120, False, "DEBUG")
     assert Settings.from_env({}) == Settings()
+
+
+def test_declared_oversized_body_is_refused_before_it_is_read(client: TestClient) -> None:
+    body = b'{"text": "' + b"a" * max_body_bytes(50) + b'"}'
+    # No key: the refusal must not depend on being authenticated.
+    response = client.post(
+        "/v1/analyze", content=body, headers={"Content-Type": "application/json"}
+    )
+    assert response.status_code == 413
+    assert "X-Request-ID" in response.headers
+
+
+def test_chunked_oversized_body_is_stopped_while_streaming(client: TestClient) -> None:
+    def chunks() -> Iterator[bytes]:
+        yield b'{"text": "'
+        for _ in range(max_body_bytes(50) // 100 + 1):
+            yield b"a" * 100
+        yield b'"}'
+
+    response = client.post(
+        "/v1/analyze",
+        content=chunks(),
+        headers={"Content-Type": "application/json", **HEADERS},
+    )
+    assert "content-length" not in response.request.headers
+    assert response.status_code == 413
+
+
+def test_invalid_content_length_is_refused(client: TestClient) -> None:
+    response = client.post(
+        "/v1/analyze",
+        content=b"{}",
+        headers={"Content-Type": "application/json", "Content-Length": "lots", **HEADERS},
+    )
+    assert response.status_code == 413
+
+
+def test_body_limit_leaves_room_for_the_longest_allowed_text(client: TestClient) -> None:
+    # 50 characters outside the basic plane, each escaped as a surrogate pair (12 bytes).
+    body = json.dumps({"text": "\U0001f600" * 50}).encode("ascii")
+    assert len(body) > 50 * 4
+    response = client.post(
+        "/v1/analyze", content=body, headers={"Content-Type": "application/json", **HEADERS}
+    )
+    assert response.status_code == 200
+    assert max_body_bytes(5000) == 61024

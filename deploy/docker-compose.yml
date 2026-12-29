@@ -26,6 +26,8 @@ services:
         aliases:
           - shona-sentiment-api
     # No published ports: only the reverse proxy reaches this container.
+    mem_limit: 256m
+    pids_limit: 128
     read_only: true
     tmpfs:
       - /tmp

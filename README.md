@@ -74,7 +74,8 @@ Settings come from environment variables:
 | `SHONA_DOCS_ENABLED` | `1` | Set to `0` to switch off `/docs`. |
 | `SHONA_LOG_LEVEL` | `INFO` | Log level. |
 
-The API logs one JSON line per request. It never logs the text or the key.
+The API logs one JSON line per request. It never logs the text or the key. A request body larger than the
+longest allowed text could need (about 61 KB at the default) is refused with a 413 before it is read.
 
 ## Docker
 

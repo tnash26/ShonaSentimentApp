@@ -174,7 +174,9 @@ internet ──► Nginx Proxy Manager (TLS) ──► shona-sentiment-api:8000 
 - **No published host port.** Only the proxy can reach the container.
 - **Deployment.** A Portainer GitOps stack tracks the repository, so a merge redeploys it.
 - **Proxy host.** One new proxy host in Nginx Proxy Manager: the chosen hostname, forwarding to
-  `http://shona-sentiment-api:8000`, with a Let's Encrypt certificate and forced HTTPS.
+  `http://shona-sentiment-api:8000`, with a Let's Encrypt certificate and forced HTTPS. Set the proxy's
+  request body limit for this host to 64 KB (`client_max_body_size 64k;`); the API refuses larger bodies itself
+  with a 413, and the proxy limit stops them a step earlier.
 - **Checks after deploy.** `/healthz` returns 200 over HTTPS; one `POST /v1/analyze` with a key returns a result;
   one without a key returns 401.
 

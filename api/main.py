@@ -9,6 +9,7 @@ from collections.abc import Awaitable, Callable
 
 from fastapi import FastAPI, Request, Response
 
+from api.limits import BodyLimitMiddleware, max_body_bytes
 from api.log import configure
 from api.routes import router
 from api.settings import Settings
@@ -33,6 +34,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.settings = settings
     app.state.pipeline = pipeline
     app.include_router(router)
+    # Added before the logging middleware so that refusals are still logged.
+    app.add_middleware(BodyLimitMiddleware, max_bytes=max_body_bytes(settings.max_text_chars))
 
     if not settings.api_keys:
         logger.warning("no API keys configured; /v1/analyze will refuse every request")
