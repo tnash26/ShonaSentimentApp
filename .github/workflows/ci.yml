@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "development/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.5"
+          enable-cache: true
+      - name: Install
+        run: uv sync --all-extras --frozen
+      - name: Lint
+        run: uv run ruff check .
+      - name: Format
+        run: uv run ruff format --check .
+      - name: Types
+        run: uv run mypy
+      - name: Generated data is up to date
+        run: uv run python scripts/build_processed.py --check
+      - name: Tests and coverage
+        run: uv run pytest --cov
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t shona-sentiment-api:ci .
+      - name: Image does not run as root
+        run: test "$(docker run --rm shona-sentiment-api:ci id -u)" != "0"
+      - name: Container becomes healthy and answers
+        run: |
+          docker run -d --name api -p 8000:8000 -e SHONA_API_KEYS=ci-key shona-sentiment-api:ci
+          for attempt in $(seq 1 30); do
+            status=$(docker inspect --format '{{.State.Health.Status}}' api)
+            [ "$status" = "healthy" ] && break
+            sleep 2
+          done
+          docker logs api
+          test "$status" = "healthy"
+          curl --fail --silent http://127.0.0.1:8000/healthz
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            -X POST http://127.0.0.1:8000/v1/analyze \
+            -H 'Content-Type: application/json' -d '{"text":"kufara"}')" = "401"
+          curl --fail --silent -X POST http://127.0.0.1:8000/v1/analyze \
+            -H 'X-API-Key: ci-key' -H 'Content-Type: application/json' -d '{"text":"kufara"}'
