@@ -1,0 +1,34 @@
+{
+  "counts": {
+    "dictionary_rows": 1233,
+    "dictionary_rows_raw": 1473,
+    "evaluation_sentences": 73,
+    "lexicon_active": 2755,
+    "lexicon_held": 81,
+    "lexicon_rows": 2836,
+    "review_queue": 199,
+    "review_queue_by_issue": {
+      "capitalised_block": 49,
+      "conflicting_tags": 18,
+      "letter_not_in_shona_spelling": 1,
+      "missing_headword": 2,
+      "only_in_0_to_4_file": 1,
+      "polarity_conflict": 16,
+      "stopword_unreviewed": 52,
+      "templated_phrase": 50,
+      "zero_score": 10
+    }
+  },
+  "data_version": "0f144bb73388",
+  "raw_sha256": {
+    "data/raw/ShonaToEnglishTranslation.csv": "dec195be98e6bab144efcd3d5bddbb8824cf379c1e6e5c1e4130576ee126e103",
+    "data/raw/englishSentimentDictionary.txt": "4703e14ed5ce7cb73591037cf21a202c0bdf8bdac06392808a1d5606ecf77a06",
+    "data/raw/hit400/shona_sentiment_dict_neg.json": "58048576d10fbd5b5913db820446514a303486dd9e643ad2785469a52d91dbe3",
+    "data/raw/hit400/shona_sentiment_dict_pos.json": "effa23da9c6809f85f935e1cd93d213c9292efecc4c40089c3fe9ac909dbdeaf",
+    "data/raw/hit400/shona_text_with_sentiment_labels.csv": "cb412064476df9db5ca5cbef20a54686982de69a04a476810fe188db98ade6ca",
+    "data/raw/legacy_stopwords.json": "3ff65c2eb16552609489df9ccf5c175e9ec553405f725db4f641b6d3564d344a",
+    "data/raw/shona_sentiment_neg_5.json": "30767450fee13b84c7ff8fe39319867f3433d46faa4c233a16abe880297cd3fd",
+    "data/raw/shona_sentiment_pos.json": "effa23da9c6809f85f935e1cd93d213c9292efecc4c40089c3fe9ac909dbdeaf",
+    "data/raw/shona_sentiment_pos_5.json": "a6da3f89c5caebf75f82c5cb9d8abff4ba5f0cc58800f66095f99be78e43ed4b"
+  }
+}

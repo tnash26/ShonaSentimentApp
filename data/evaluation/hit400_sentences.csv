@@ -1,0 +1,74 @@
+id,text,label,label_raw,source
+1,Makorokoto,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+2,Ndapota hangu,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+3,Munamato unokosha,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+4,Ndakakutadzirei,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+5,Saka zvino ticharamba tisina basa here?,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+6,Makandinzwa kuti unochema nokuti murume ako akakuuraya,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+7,Maita basa,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+8,Huya tione,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+9,Ndamuwana mwana wamai,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+10,Ndiri mukurumbira zvangu,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+11,Zvakanaka zvechokwadi,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+12,Hazvibvumirwe,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+13,Makamboona papi,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+14,Zvinoda kusvika pakufa,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+15,Ndambofungidzira kuti ndakatopengawo,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+16,Mwari ndivo vanokupindura,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+17,Kana ndinayo inzvimbo yekutambudzika ndosaka ndaenda kunokudaidzai,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+18,Ndiri kuda kufamba nerudo,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+19,Pane kubatana,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+20,Hazvina kumbofamba,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+21,Mai ava anofara zvakanaka,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+22,Zvinonaka kunzwa kuti uchafa nezvimwe zvawo,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+23,Ndinofarira kupinda muoffice,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+24,"Pandakatanga kubvumirwa, pandakatanga kufara",positive,positive,hit400/shona_text_with_sentiment_labels.csv
+25,Hupenyu hunenge hwemombe,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+26,Ndinoziva kuti wandishandisa,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+27,Zvinoitwa nemhuri dzevanhu,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+28,Munhu wese anobuda achitaura zvemahara,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+29,Mhuri yangu yakanaka,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+30,Makabatana zvakare,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+31,Ndakanyarara ndichibva kuchikoro,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+32,Musha mukuru unonaka,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+33,Hazvineyi nekuda kwekupinda mumota,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+34,Ndiri munhu akakosha,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+35,Zvinozodiwa kuda kwekuti,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+36,Moyo wangu uchida kunakidza,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+37,Kana zviri zvako kana zvangu,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+38,Ndiyo nzira yekutsvaga basa,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+39,Pane zvirwere zviri pamusoro pevanhu,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+40,Ndiyo nzira yekudya sadza rekufa,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+41,Zvinofadza kunzwisisa kuti hanzvadzi yako yakaparara,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+42,Ndiri munhu anogona,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+43,Zvinonetsa kuita mari,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+44,Ndinoda kuti ndakusimudze,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+45,Pano dzidzwa apo,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+46,Pano rohwa chikoro,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+47,Lecturer wacho ano dzidzisa,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+48,rino naka,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+49,yaka shata,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+50,ano penga,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+51,aka uraya,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+52,munhu uyo hagone,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+53,wakandituka zvakuti,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+54,ndakachema nerufaro,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+55,zvinofadza sei,positive,positve,hit400/shona_text_with_sentiment_labels.csv
+56,unoda amai vake,positive,positve,hit400/shona_text_with_sentiment_labels.csv
+57,ano shanda nesimba,positive,positve,hit400/shona_text_with_sentiment_labels.csv
+58,iwe unondi jairira,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+59,uyo ano taurisa,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+60,chikafu chavo chino shata,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+61,yaimbova shamwari yangu,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+62,handiku nzwisise iwe,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+63,iwe ka iwe,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+64,haudi ne zvangu,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+65,iti pwe tinone,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+66,ndino rova ini,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+67,aka pusa uyo,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+68,kushaya mari,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+69,veduwe ndaka rohwa,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+70,tino wiriran zvokuti,positive,positive,hit400/shona_text_with_sentiment_labels.csv
+71,Kwakange kovashaisa rugare,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+72,uno ndishaisa rugare iwe,negative,negative,hit400/shona_text_with_sentiment_labels.csv
+73,pane munhu ano shusha,negative,negative,hit400/shona_text_with_sentiment_labels.csv

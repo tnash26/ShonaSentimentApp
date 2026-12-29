@@ -1,0 +1,39 @@
+# Stack for the Docker host behind Nginx Proxy Manager.
+#
+# The proxy host forwards to http://shona-sentiment-api:8000. That name is a
+# fixed network alias, so a redeploy that renames the container cannot leave
+# the proxy pointing at a stale target (the usual cause of a 502).
+#
+# Set SHONA_API_KEYS in the stack's environment variables in Portainer.
+# Never write a key into this file.
+
+name: shona-sentiment
+
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: shona-sentiment-api:1.1.0
+    restart: unless-stopped
+    environment:
+      SHONA_API_KEYS: ${SHONA_API_KEYS:?Set SHONA_API_KEYS in the stack environment}
+      SHONA_DOCS_ENABLED: ${SHONA_DOCS_ENABLED:-1}
+      SHONA_MAX_TEXT_CHARS: ${SHONA_MAX_TEXT_CHARS:-5000}
+      SHONA_LOG_LEVEL: ${SHONA_LOG_LEVEL:-INFO}
+    networks:
+      shared_default:
+        aliases:
+          - shona-sentiment-api
+    # No published ports: only the reverse proxy reaches this container.
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+
+networks:
+  shared_default:
+    external: true
